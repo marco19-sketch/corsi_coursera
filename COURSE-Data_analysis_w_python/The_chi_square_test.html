@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Chi-Square Test: A Simple PowerPoint-Like Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #e0eafc 0%, #cfdef3 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            min-height: 100vh;
+        }
+
+        /* main slide container */
+        .presentation-container {
+            max-width: 1200px;
+            width: 100%;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3rem;
+            backdrop-filter: blur(2px);
+            padding: 1rem;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+        }
+
+        /* slides */
+        .slide {
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.25);
+            padding: 2rem 2rem 2rem 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.2s;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .slide-header {
+            border-left: 8px solid #2c7da0;
+            padding-left: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .slide-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            letter-spacing: -0.01em;
+        }
+
+        .slide-sub {
+            font-size: 1.1rem;
+            color: #2c7da0;
+            font-weight: 500;
+            margin-top: 0.3rem;
+        }
+
+        .content {
+            font-size: 1.18rem;
+            line-height: 1.5;
+            color: #1f2d3d;
+        }
+
+        .content p, .content li {
+            margin-bottom: 0.85rem;
+        }
+
+        .content ul, .content ol {
+            margin-left: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .formula {
+            background: #f0f7fc;
+            padding: 1rem 1.5rem;
+            border-radius: 1.5rem;
+            font-family: 'Courier New', 'SF Mono', monospace;
+            font-size: 1.4rem;
+            font-weight: 600;
+            text-align: center;
+            color: #00509e;
+            margin: 1rem 0;
+            box-shadow: inset 0 0 0 1px #cbdbe2, 0 5px 10px rgba(0,0,0,0.03);
+        }
+
+        .inline-formula {
+            font-family: monospace;
+            background: #eef2ff;
+            padding: 0.2rem 0.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .card {
+            background: #f9fafc;
+            flex: 1;
+            padding: 1rem;
+            border-radius: 1.2rem;
+            border-left: 4px solid #52b788;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .card strong {
+            color: #1e6091;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.2rem 0;
+            background: #ffffff;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #cfdee9;
+            padding: 0.7rem;
+            text-align: center;
+            font-size: 1rem;
+        }
+        th {
+            background: #d9e9f2;
+            color: #0b3b4f;
+            font-weight: 700;
+        }
+
+        .highlight {
+            background: #fff3bf;
+            padding: 0.2rem 0.4rem;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #2c7da0;
+            color: white;
+            border-radius: 40px;
+            padding: 0.25rem 0.9rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        button {
+            background: #2c7da0;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.7rem 1.8rem;
+            border-radius: 3rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        button:hover {
+            background: #1f5068;
+            transform: scale(0.97);
+        }
+        .page-indicator {
+            background: #eef2fa;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #0f3b4f;
+        }
+        @media (max-width: 700px) {
+            .slide { padding: 1.2rem; }
+            .slide-title { font-size: 1.5rem; }
+            .formula { font-size: 1rem; }
+            .card-grid { flex-direction: column; }
+        }
+        footer {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            color: #2c475c;
+        }
+    </style>
+</head>
+<body>
+<div class="presentation-container">
+    <div id="slides-area">
+        <!-- slides will be injected via js for clarity but we build static HTML + dynamic navigation -->
+    </div>
+    <div class="nav-buttons">
+        <button id="prevBtn" disabled>◀ Previous</button>
+        <span class="page-indicator" id="pageIndicator">Slide 1 / 12</span>
+        <button id="nextBtn">Next ▶</button>
+    </div>
+    <footer>⚡ Chi-Square Test — explained simply | click next to navigate</footer>
+</div>
+
+<script>
+    // ============= SLIDES DATA (content ready for PowerPoint-like walkthrough) ==========
+    const slidesData = [
+        { // slide 1 - title
+            title: "The Chi-Square Test",
+            subtitle: "A Very Simple Guide — Comparing What We See vs. What We Expect",
+            content: `
+                <p><strong>🎯 Concept:</strong> The Chi-Square test tells you whether your real-world data is different from what you expected — or if the difference is just due to chance.</p>
+                <p>📊 <strong>Simple meaning:</strong> You have a prediction (“50% tea, 50% coffee”). You collect real data (60 tea, 40 coffee). Chi-Square answers: “Is this difference real, or just random luck?”</p>
+                <div class="card-grid">
+                    <div class="card"><strong>✅ Why use it?</strong><br>• Test if two categorical variables are related (gender & product choice)<br>• Check if data fits a theory (fair die?)</div>
+                    <div class="card"><strong>🧠 Key idea</strong><br>Large Chi-Square → real difference. Small Chi-Square → coincidence.</div>
+                </div>
+            `
+        },
+        { // slide 2 - formula
+            title: "The Main Formula",
+            subtitle: "Chi-Square (χ²) in a nutshell",
+            content: `
+                <div class="formula">χ² = Σ (O − E)² / E</div>
+                <ul>
+                    <li><span class="inline-formula">χ²</span> = Chi-Square value (the result)</li>
+                    <li><span class="inline-formula">O</span> = Observed frequency (what you actually counted)</li>
+                    <li><span class="inline-formula">E</span> = Expected frequency (what you predicted)</li>
+                    <li><span class="inline-formula">Σ</span> = Sum over all categories</li>
+                </ul>
+                <p><strong>⭐ Intuition:</strong> If O is very different from E → (O−E)² gets large → bigger χ² → unlikely due to chance.</p>
+            `
+        },
+        { // slide 3 - formula components explained
+            title: "Explaining Each Part (Very Simple)",
+            subtitle: "Breaking down the formula piece by piece",
+            content: `
+                <table>
+                    <tr><th>Symbol</th><th>Meaning</th><th>Simple words</th></tr>
+                    <tr><td>O</td><td>Observed</td><td>The number you <em>actually saw</em></td></tr>
+                    <tr><td>E</td><td>Expected</td><td>The number you <em>thought you would see</em></td></tr>
+                    <tr><td>O−E</td><td>Difference</td><td>How far off you were</td></tr>
+                    <tr><td>(O−E)²</td><td>Squared diff</td><td>Makes negatives positive, penalizes big errors</td></tr>
+                    <tr><td>(O−E)²/E</td><td>Scaled diff</td><td>Bigger penalty if expected was small</td></tr>
+                    <tr><td>Σ</td><td>Summation</td><td>Add up for all categories</td></tr>
+                </table>
+                <p>💡 <strong>Key idea:</strong> If observed is very different from expected → Chi-Square gets large → Something real is happening.</p>
+            `
+        },
+        { // slide 4 - practical example ice cream
+            title: "Practical Example – Ice Cream Cart",
+            subtitle: "Goodness-of-fit test",
+            content: `
+                <p><strong>🍦 Scenario:</strong> You expect equal popularity: Vanilla 30, Chocolate 30, Strawberry 30 (total 90).<br>
+                One day you observe: <span class="highlight">Vanilla 40, Chocolate 35, Strawberry 15</span>.</p>
+                <p><strong>Question:</strong> Is this real difference or just random daily variation?</p>
+                <div class="card-grid">
+                    <div class="card"><strong>🍨 Vanilla</strong><br>O=40, E=30 → (10)²=100 → 100/30 = 3.33</div>
+                    <div class="card"><strong>🍫 Chocolate</strong><br>O=35, E=30 → 5²=25 → 25/30 = 0.83</div>
+                    <div class="card"><strong>🍓 Strawberry</strong><br>O=15, E=30 → (-15)²=225 → 225/30 = 7.50</div>
+                </div>
+                <div class="formula">χ² = 3.33 + 0.83 + 7.50 = 11.66</div>
+            `
+        },
+        { // slide 5 interpreting chi-square
+            title: "What Does 11.66 Mean?",
+            subtitle: "Compare with critical value",
+            content: `
+                <p>We compare χ² = 11.66 to a <strong>critical value</strong> from a Chi-Square table.</p>
+                <ul>
+                    <li><strong>Degrees of freedom (df)</strong> = number of categories − 1 → 3 flavors → df = 2</li>
+                    <li><strong>Significance level</strong> (usually 0.05 = 5% risk of being wrong)</li>
+                    <li>Critical value for df=2, α=0.05 is <span class="highlight">5.99</span></li>
+                </ul>
+                <table>
+                    <tr><th>If χ² is...</th><th>Meaning</th></tr>
+                    <tr><td>Less than 5.99</td><td>Difference due to chance → No real effect</td></tr>
+                    <tr><td><strong>Greater than 5.99</strong></td><td>Difference is <strong>real</strong> → Something changed</td></tr>
+                </table>
+                <p>🎉 <strong>Our result 11.66 > 5.99 → Real difference! Strawberry sales dropped significantly.</strong></p>
+            `
+        },
+        { // slide 6 test for independence (intro)
+            title: "Another Example: Test for Independence",
+            subtitle: "Gender vs Coffee/Tea preference",
+            content: `
+                <p><strong>Question:</strong> Is there a relationship between gender and preferring coffee or tea?</p>
+                <table>
+                    <tr><th></th><th>Coffee</th><th>Tea</th><th>Total</th></tr>
+                    <tr><td>Men</td><td>30</td><td>10</td><td>40</td></tr>
+                    <tr><td>Women</td><td>20</td><td>40</td><td>60</td></tr>
+                    <tr><td>Total</td><td>50</td><td>50</td><td>100</td></tr>
+                </table>
+                <p>📐 <strong>Step 1 – Expected if NO relationship:</strong> Formula: <span class="inline-formula">E = (Row Total × Column Total) / Grand Total</span></p>
+                <p>Men/Coffee: (40×50)/100 = 20 &nbsp;&nbsp;|&nbsp; Men/Tea: (40×50)/100 = 20<br>
+                Women/Coffee: (60×50)/100 = 30 &nbsp;| Women/Tea: (60×50)/100 = 30</p>
+            `
+        },
+        { // slide 7 independence calculation
+            title: "Chi-Square for Independence – Step by Step",
+            subtitle: "Observed vs Expected table",
+            content: `
+                <table>
+                    <tr><th>Cell</th><th>O</th><th>E</th><th>(O−E)²</th><th>(O−E)²/E</th></tr>
+                    <tr><td>Men/Coffee</td><td>30</td><td>20</td><td>100</td><td>5.0</td></tr>
+                    <tr><td>Men/Tea</td><td>10</td><td>20</td><td>100</td><td>5.0</td></tr>
+                    <tr><td>Women/Coffee</td><td>20</td><td>30</td><td>100</td><td>3.33</td></tr>
+                    <tr><td>Women/Tea</td><td>40</td><td>30</td><td>100</td><td>3.33</td></tr>
+                </table>
+                <div class="formula">χ² = 5.0 + 5.0 + 3.33 + 3.33 = 16.66</div>
+                <p>📌 Degrees of freedom (df) = (rows−1)×(columns−1) = (2−1)×(2−1) = 1<br>
+                Critical value at df=1, α=0.05 = <strong>3.84</strong><br>
+                ➡ 16.66 > 3.84 → <span class="highlight">Gender and drink choice ARE related</span> (women prefer tea, men prefer coffee).</p>
+            `
+        },
+        { // slide 8 when to use chi-square
+            title: "When to Use Chi-Square (Simple Rules)",
+            subtitle: "Do's and Don'ts",
+            content: `
+                <div class="card-grid">
+                    <div class="card"><strong>✅ USE IT when:</strong><br>• Your data are <strong>counts</strong> (frequencies, not averages)<br>• Categories are separate (colors, yes/no, brands)<br>• You compare observed vs expected OR two categorical groups</div>
+                    <div class="card"><strong>❌ DON'T use when:</strong><br>• Expected count in any cell < 5 (small sample problem)<br>• Data is continuous (height, weight, temperature — use t-test instead)</div>
+                </div>
+                <p>💡 <strong>Pro tip:</strong> Chi-Square is non-parametric → no assumption about normal distribution.</p>
+            `
+        },
+        { // slide 9 key formula recap + decision
+            title: "Decision Flowchart in Words",
+            subtitle: "How to interpret your χ² result",
+            content: `
+                <ol style="margin-top:0.5rem">
+                    <li>Calculate <span class="inline-formula">χ² = Σ (O−E)²/E</span></li>
+                    <li>Find degrees of freedom (df): for goodness-of-fit: categories−1 ; for independence: (rows−1)×(cols−1)</li>
+                    <li>Pick significance level (usually 0.05) → get critical value from table</li>
+                    <li><strong>If χ² > critical value</strong> → Reject "no difference" → The effect is statistically significant.</li>
+                    <li><strong>If χ² ≤ critical value</strong> → Not enough evidence → difference due to chance.</li>
+                </ol>
+                <div class="formula" style="background:#e6f4ea;">⭐ Big Chi-Square = Real effect &nbsp;&nbsp;|&nbsp;&nbsp; Small Chi-Square = Random luck</div>
+            `
+        },
+        { // slide 10 additional practical meme
+            title: "Quick Recap – Ice Cream vs. Gender Example",
+            subtitle: "Two faces of Chi-Square",
+            content: `
+                <table>
+                    <tr><th>Test type</th><th>Question</th><th>χ² result</th><th>Conclusion</th></tr>
+                    <tr><td>Goodness-of-fit (Ice cream)</td><td>Are sales equal across flavors?</td><td>11.66 > 5.99</td><td>❌ Not equal → Strawberry underperformed</td></tr>
+                    <tr><td>Independence (Gender × Drink)</td><td>Is preference related to gender?</td><td>16.66 > 3.84</td><td>✅ Yes, gender & drink choice are linked</td></tr>
+                </table>
+                <p>🧠 <strong>Remember:</strong> The formula stays the same, only the expected values and degrees of freedom change.</p>
+            `
+        },
+        { // slide 11 caution and final tips
+            title: "One Important Caution",
+            subtitle: "Chi-Square does NOT tell you 'why'",
+            content: `
+                <p>🔍 Chi-Square tells you <strong>IF</strong> a difference exists — but not the reason behind it.</p>
+                <ul>
+                    <li>In ice cream example: we know preference changed, but not <em>why</em> (maybe weather, maybe new shop).</li>
+                    <li>In gender/drink example: we know they are related, but further analysis needed to see strength.</li>
+                </ul>
+                <div class="card" style="background:#FFE5D9;"><strong>🎯 Final takeaway:</strong> Chi-Square is like an alarm bell — it rings when patterns are unlikely to be random. You still need to investigate the cause!</div>
+            `
+        },
+        { // slide 12 final summary
+            title: "Key Takeaways (Final Slide)",
+            subtitle: "Everything in one glance",
+            content: `
+                <div class="formula">χ² = Σ (O − E)² / E</div>
+                <ul>
+                    <li>✔ <strong>Big χ²</strong> → real difference (not random)</li>
+                    <li>✔ <strong>Small χ²</strong> → just luck</li>
+                    <li>✔ Compare to <strong>critical value</strong> using <strong>degrees of freedom</strong></li>
+                    <li>✔ Two main uses: <strong>Goodness-of-fit</strong> (1 variable vs expectation) & <strong>Test for independence</strong> (2 variables related?)</li>
+                </ul>
+                <p style="margin-top: 1rem; background:#d4eaf7; padding:0.8rem; border-radius: 1.5rem;"><strong>🌟 Remember:</strong> Chi-Square is simple, powerful, and perfect for categorical data. Now you can confidently answer: “Is this difference real?”</p>
+                <p>✅ <em>End of presentation — go test your own hypotheses!</em></p>
+            `
+        }
+    ];
+
+    let currentIndex = 0;
+    const slidesContainer = document.getElementById('slides-area');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const pageIndicator = document.getElementById('pageIndicator');
+
+    function renderSlide(index) {
+        if (!slidesContainer) return;
+        const slide = slidesData[index];
+        const html = `
+            <div class="slide">
+                <div class="slide-header">
+                    <div class="slide-title">${escapeHtml(slide.title)}</div>
+                    <div class="slide-sub">${escapeHtml(slide.subtitle)}</div>
+                </div>
+                <div class="content">
+                    ${slide.content}
+                </div>
+                <div class="badge" style="margin-top:1rem; background:#5f9ea0;">📖 Slide ${index+1} of ${slidesData.length}</div>
+            </div>
+        `;
+        slidesContainer.innerHTML = html;
+        pageIndicator.innerText = `Slide ${index+1} / ${slidesData.length}`;
+        prevBtn.disabled = (index === 0);
+        nextBtn.disabled = (index === slidesData.length-1);
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    function nextSlide() {
+        if (currentIndex < slidesData.length - 1) {
+            currentIndex++;
+            renderSlide(currentIndex);
+        }
+    }
+
+    function prevSlide() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderSlide(currentIndex);
+        }
+    }
+
+    prevBtn.addEventListener('click', prevSlide);
+    nextBtn.addEventListener('click', nextSlide);
+    // initial render
+    renderSlide(0);
+</script>
+</body>
+</html>

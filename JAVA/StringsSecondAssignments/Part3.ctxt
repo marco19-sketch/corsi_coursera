@@ -1,0 +1,24 @@
+#BlueJ class context
+comment0.target=Part3
+comment1.params=dna\ startIndex\ stopCodon
+comment1.target=int\ findStopCodon(java.lang.String,\ int,\ java.lang.String)
+comment10.params=
+comment10.target=void\ testFindGene()
+comment2.params=dna
+comment2.target=java.lang.String\ findGene(java.lang.String)
+comment3.params=dna
+comment3.target=edu.duke.StorageResource\ findAllGenes(java.lang.String)
+comment4.params=dna
+comment4.target=void\ printAllGenes(java.lang.String)
+comment4.text=public\ void\ printAllGenes(String\ dna){\r\n\ \ \ \ \ \ \ \ while\ (true){\r\n\ \ \ \ \ \ \ \ \ \ \ \ String\ gene\ \=\ findGene(dna);\r\n\ \ \ \ \ \ \ \ \ \ \ \ //System.out.println(dna);\r\n\ \ \ \ \ \ \ \ \ \ \ \ if\ (gene.isEmpty()){\r\n\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ break;\r\n\ \ \ \ \ \ \ \ \ \ \ \ }\r\n\ \ \ \ \ \ \ \ \ \ \ \ System.out.println("Gene\ \=\ "\ +\ gene);\r\n\ \ \ \ \ \ \ \ \ \ \ \ //dna\ \=\ dna.substring(startIndex\ +\ gene.length());\r\n\ \ \ \ \ \ \ \ \ \ \ \ int\ start\ \=\ dna.indexOf(gene);\r\n\ \ \ \ \ \ \ \ \ \ \ \ //System.out.println("start\ \=\ "\ +\ start);\r\n\ \ \ \ \ \ \ \ \ \ \ \ int\ stop\ \=\ start\ +\ gene.length();\r\n\ \ \ \ \ \ \ \ \ \ \ \ //System.out.println("stop\ \=\ "\ +\ stop);\r\n\ \ \ \ \ \ \ \ \ \ \ \ dna\ \=\ dna.substring(stop);\r\n\ \ \ \ \ \ \ \ }\r\n}
+comment5.params=dna
+comment5.target=int\ countGenes(java.lang.String)
+comment6.params=
+comment6.target=void\ testCountGenes()
+comment7.params=
+comment7.target=void\ testFindAllGenes()
+comment8.params=
+comment8.target=void\ testPrintAllGenes()
+comment9.params=
+comment9.target=void\ testFindStopCodon()
+numComments=11
